@@ -1,0 +1,50 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Preparar plataforma Android
+        run: |
+          flutter create --template=app --platforms=android --project-name=calculadora_agil .
+          flutter pub get
+
+      - name: Analizar código
+        run: flutter analyze
+
+      - name: Ejecutar pruebas automáticas
+        run: flutter test
+
+      - name: Compilar APK Android
+        run: flutter build apk --debug
+
+      - name: Guardar APK de prueba
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculadora-agil-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
