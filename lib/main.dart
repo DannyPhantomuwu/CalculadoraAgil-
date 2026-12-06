@@ -106,69 +106,67 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Expanded(
-                flex: 4,
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text('OPERACIÓN'),
+              Container(
+                width: double.infinity,
+                constraints: const BoxConstraints(minHeight: 230),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text('OPERACIÓN'),
+                    ),
+                    const SizedBox(height: 10),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      reverse: true,
+                      child: Text(
+                        entry.isEmpty ? '0' : entry,
+                        style: const TextStyle(fontSize: 32),
                       ),
-                      const SizedBox(height: 10),
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        reverse: true,
-                        child: Text(
-                          entry.isEmpty ? '0' : entry,
-                          style: const TextStyle(fontSize: 32),
+                    ),
+                    const SizedBox(height: 20),
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text('RESULTADO'),
+                    ),
+                    const SizedBox(height: 8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        result,
+                        style: const TextStyle(
+                          fontSize: 52,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      const Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text('RESULTADO'),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      error.isNotEmpty ? error : lastOperation,
+                      style: TextStyle(
+                        color: error.isNotEmpty
+                            ? Colors.orangeAccent
+                            : Colors.white60,
                       ),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          result,
-                          style: const TextStyle(
-                            fontSize: 52,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        error.isNotEmpty ? error : lastOperation,
-                        style: TextStyle(
-                          color: error.isNotEmpty
-                              ? Colors.orangeAccent
-                              : Colors.white60,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 12),
               ...keys.map(
-                (row) => Expanded(
+                (row) => SizedBox(
+                  height: 68,
                   child: Row(
                     children: row.map((key) {
                       return Expanded(
