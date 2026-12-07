@@ -38,4 +38,18 @@ void main() {
 
     expect(find.text('5+3 = 8'), findsOneWidget);
   });
+
+  testWidgets('No desborda en una pantalla de telefono', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 760));
+    addTearDown(() async {
+      await tester.binding.setSurfaceSize(null);
+    });
+
+    await tester.pumpWidget(const CalculadoraAgilApp());
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('OPERACIÓN'), findsOneWidget);
+  });
+
 }
